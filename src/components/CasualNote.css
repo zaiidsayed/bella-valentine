@@ -1,0 +1,41 @@
+.casual-wrap {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 120px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.casual-bubble {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-radius: 18px;
+  padding: 16px 22px;
+
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+
+  max-width: 90%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.casual-bubble:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* slight variation like real chat */
+.casual-bubble:nth-child(odd) {
+  align-self: flex-start;
+}
+
+.casual-bubble:nth-child(even) {
+  align-self: flex-end;
+}

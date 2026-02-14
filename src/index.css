@@ -1,0 +1,35 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ❌ REMOVE fixed height */
+/* DO NOT set height:100% on html/body/root */
+
+html, body {
+  width: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;   /* only prevent side scroll */
+}
+
+/* =========================
+   GLOBAL SECTION SYSTEM
+========================= */
+.section {
+  min-height: 100vh;     /* each section fills screen */
+  padding: 80px 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}

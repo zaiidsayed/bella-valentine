@@ -1,0 +1,16 @@
+.crumb-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+  }
+  
+  .crumb {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.08;
+    color: #000;
+    user-select: none;
+    font-weight: 500;
+  }
+  

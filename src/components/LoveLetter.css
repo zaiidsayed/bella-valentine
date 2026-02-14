@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Dancing+Script:wght@500;700&display=swap');
+
+.letter-section {
+  min-height: 100vh;
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible; /* Ensure stickers are not clipped */
+
+  background: linear-gradient(135deg, #fdf6f0, #f8e8e0);
+}
+
+.letter-container {
+  width: 85%;
+  max-width: 850px;
+  margin: 40px auto;
+  background: #fffdf9;
+  padding: 60px;
+  border-radius: 30px;
+
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.08),
+    0 10px 20px rgba(0,0,0,0.05);
+
+  position: relative;
+  overflow: visible; /* Ensure stickers are not clipped */
+}
+
+.letter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 60px;
+}
+
+.letter-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 64px;
+  line-height: 1.1;
+  color: #2e2e2e;
+}
+
+.letter-illustration {
+  width: 140px;
+}
+
+.letter-body {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  line-height: 1.9;
+  color: #333;
+}
+
+.letter-body p {
+  margin-bottom: 25px;
+}
+
+.letter-closing {
+  margin-top: 60px;
+}
+
+.letter-signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 36px;
+  color: #e74c3c;
+}
+
+/* ===== DECORATIVE STICKERS ===== */
+.sticker {
+  position: absolute;
+  pointer-events: none;
+  width: 120px;
+  opacity: 0.9;
+  animation: floatSticker 6s ease-in-out infinite;
+  z-index: 2;
+}
+
+.sticker-1 {
+  top: -30px;
+  left: -60px;
+  transform: rotate(-8deg);
+  --rot: -8deg;
+  animation-delay: 0s;
+}
+
+.sticker-2 {
+  top: 240px;
+  right: -60px;
+  transform: rotate(6deg);
+  --rot: 6deg;
+  animation-delay: -1.5s;
+}
+
+.sticker-3 {
+  bottom: 60px;
+  left: -80px;
+  transform: rotate(5deg);
+  --rot: 5deg;
+  animation-delay: -3s;
+}
+
+.sticker-4 {
+  bottom: -40px;
+  right: -60px;
+  transform: rotate(-6deg);
+  --rot: -6deg;
+  animation-delay: -4.5s;
+}
+
+@keyframes floatSticker {
+  0% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--rot, 0deg));
+  }
+  100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+}
+
+/* Responsive adjustments for stickers */
+@media (max-width: 768px) {
+  .sticker {
+    width: 80px;
+  }
+  
+  .sticker-1 {
+    top: -30px;
+    left: -40px;
+  }
+  
+  .sticker-2 {
+    top: 30px;
+    right: -50px;
+  }
+  
+  .sticker-3 {
+    bottom: 40px;
+    left: -50px;
+  }
+  
+  .sticker-4 {
+    bottom: -30px;
+    right: -40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sticker {
+    width: 60px;
+    opacity: 0.7;
+  }
+  
+  .sticker-1 {
+    top: -20px;
+    left: -30px;
+  }
+  
+  .sticker-2 {
+    top: 20px;
+    right: -35px;
+  }
+  
+  .sticker-3 {
+    bottom: 30px;
+    left: -35px;
+  }
+  
+  .sticker-4 {
+    bottom: -20px;
+    right: -30px;
+  }
+}

@@ -1,0 +1,31 @@
+.kinetic-text {
+  position: relative;
+  padding: 20vh 8vw;
+}
+
+.kinetic-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.kinetic-text-item {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  overflow: hidden; /* IMPORTANT */
+}
+
+.kinetic-text-number {
+  font-size: 0.9rem;
+  opacity: 0.4;
+  min-width: 2rem;
+}
+
+.kinetic-text-content {
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  will-change: transform;
+}

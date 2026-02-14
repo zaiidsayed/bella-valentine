@@ -1,0 +1,284 @@
+/* ===== MAIN SECTION ===== */
+.present-section {
+  min-height: 100vh;
+  padding: 120px 60px 200px;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: visible;
+  
+  /* Soft romantic gradient background */
+  background: radial-gradient(circle at 20% 20%, #ffd6e0 0%, transparent 40%),
+              radial-gradient(circle at 80% 70%, #d6eaff 0%, transparent 40%),
+              linear-gradient(135deg, #fdfbfb, #ebedee);
+}
+
+/* Subtle vignette overlay */
+.present-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.03) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.present-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== TITLE ===== */
+.present-title {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 100px;
+  color: #2d2d2d;
+}
+
+/* ===== MASONRY WALL ===== */
+.memory-wall {
+  column-count: 4;
+  column-gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1100px) {
+  .memory-wall {
+    column-count: 3;
+    column-gap: 40px;
+    padding: 60px 60px;
+  }
+}
+
+@media (max-width: 800px) {
+  .memory-wall {
+    column-count: 2;
+    column-gap: 30px;
+    padding: 60px 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .memory-wall {
+    column-count: 1;
+    column-gap: 0;
+    padding: 60px 30px;
+  }
+  
+  .present-section {
+    padding: 120px 30px 200px;
+  }
+}
+
+/* ===== MEMORY ITEM (CARD) ===== */
+.memory-item {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 60px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  
+  /* Premium polaroid-style frame */
+  background: #fffafc;
+  padding: 18px 18px 28px;
+  border-radius: 24px;
+  
+  position: relative;
+  overflow: visible; /* Ensure captions are never clipped */
+  
+  /* Multi-layer soft shadow for depth */
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+  
+  transition: box-shadow 0.4s ease;
+  
+  /* NO TRANSFORM ON .memory-item - preserves masonry height calculation */
+}
+
+/* ===== SOFT GLOW BORDER ===== */
+.memory-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 2px;
+  background: linear-gradient(135deg, #ffd6e0, #d6eaff, #ffe8c2);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== SUBTLE INNER HIGHLIGHT ===== */
+.memory-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent);
+  border-radius: 24px 24px 0 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===== INNER WRAPPER (rotation applied here, NOT on .memory-item) ===== */
+.memory-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Default rotation */
+  --rot: 0deg;
+  transform: rotate(var(--rot));
+}
+
+/* Random rotation between -2deg and 2deg using nth-child on parent .memory-item */
+.memory-item:nth-child(1) .memory-inner,
+.memory-item:nth-child(5) .memory-inner,
+.memory-item:nth-child(9) .memory-inner,
+.memory-item:nth-child(13) .memory-inner {
+  --rot: -1.5deg;
+  transform: rotate(var(--rot));
+}
+
+.memory-item:nth-child(2) .memory-inner,
+.memory-item:nth-child(6) .memory-inner,
+.memory-item:nth-child(10) .memory-inner,
+.memory-item:nth-child(14) .memory-inner {
+  --rot: 1.8deg;
+  transform: rotate(var(--rot));
+}
+
+.memory-item:nth-child(3) .memory-inner,
+.memory-item:nth-child(7) .memory-inner,
+.memory-item:nth-child(11) .memory-inner {
+  --rot: -2deg;
+  transform: rotate(var(--rot));
+}
+
+.memory-item:nth-child(4) .memory-inner,
+.memory-item:nth-child(8) .memory-inner,
+.memory-item:nth-child(12) .memory-inner {
+  --rot: 1.2deg;
+  transform: rotate(var(--rot));
+}
+
+/* Subtle floating animation on .memory-inner */
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rot));
+  }
+  50% {
+    transform: translateY(-4px) rotate(var(--rot));
+  }
+}
+
+.memory-item .memory-inner {
+  animation: floatSoft 8s ease-in-out infinite;
+}
+
+.memory-item:nth-child(3n) .memory-inner {
+  animation-duration: 9s;
+  animation-delay: -2s;
+}
+
+.memory-item:nth-child(4n) .memory-inner {
+  animation-duration: 7s;
+  animation-delay: -1s;
+}
+
+/* ===== IMAGE ===== */
+.memory-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  display: block;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 0;
+}
+
+/* ===== CAPTION ===== */
+.memory-caption {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: #444;
+  text-align: center;
+  margin-top: 18px;
+  padding: 0 8px;
+  opacity: 0.85;
+  line-height: 1.4;
+  position: relative;
+  z-index: 3;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* ===== HOVER INTERACTIONS ===== */
+.memory-item:hover {
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.12),
+    0 12px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+}
+
+/* On hover: remove rotation, translateY(-10px), scale(1.03) */
+.memory-item:hover .memory-inner {
+  transform: translateY(-10px) rotate(0deg) scale(1.03);
+  animation: none; /* Stop floating animation on hover */
+}
+
+.memory-item:hover img {
+  transform: scale(1.02);
+}
+
+.memory-item:hover .memory-caption {
+  opacity: 1;
+}
+
+/* ===== BUTTON ===== */
+.present-button {
+  position: relative;
+  display: block;
+  margin: 120px auto 0;
+  padding: 16px 40px;
+  border-radius: 50px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ff6b81, #ff4d6d);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 15px 40px rgba(255, 77, 109, 0.4);
+  transition: all 0.3s ease;
+  opacity: 1; /* Explicit opacity to prevent GSAP from leaving it at 0 */
+  z-index: 10;
+}
+
+.present-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 60px rgba(255, 77, 109, 0.5);
+}
+

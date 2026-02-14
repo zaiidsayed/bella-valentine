@@ -1,0 +1,54 @@
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    #ffe4ee 0%,
+    #fff1f7 40%,
+    #edf6ff 100%
+  );
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.75;
+  filter: saturate(1.1);
+}
+
+/* individual bubbles */
+
+.bubble.pink {
+  width: 520px;
+  height: 520px;
+  background: #ffb3cf;
+  top: -120px;
+  left: -100px;
+}
+
+.bubble.peach {
+  width: 420px;
+  height: 420px;
+  background: #ffd6b0;
+  bottom: -140px;
+  left: 25%;
+}
+
+.bubble.blue {
+  width: 480px;
+  height: 480px;
+  background: #bfe6ff;
+  top: 20%;
+  right: -160px;
+}
+
+.bubble.violet {
+  width: 360px;
+  height: 360px;
+  background: #e5d9ff;
+  bottom: 10%;
+  right: 20%;
+}
